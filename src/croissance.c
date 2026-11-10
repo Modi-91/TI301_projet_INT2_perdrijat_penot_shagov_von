@@ -36,3 +36,30 @@ int canGrow(float probabilite)
 {
     return (randomReal() < probabilite / 100.0);
 }
+
+void growTree(t_arbre *a, int nbSaisons)
+{
+    t_queue F=createEmptyQueue();
+    enqueue(&F, a->pied);
+
+    for (int i=0; i<=nbSaisons; i++)
+    {
+        t_queue G=createEmptyQueue();
+        while (!isEmptyQueue(F))
+        {
+            t_rameau *b = dequeue(&F);
+            if (canGrow(95))
+            {
+                int n = howManyBranches(70,25);
+                growBud(a,b,n,nbSaisons);
+                for (int i=0; i < b->nb_fils; i++)
+                    enqueue(&G,b->p_fils[i]);
+            }
+            else
+                enqueue(&G,b);
+        }
+        F=G;
+    }
+    while (!isEmptyQueue(F))
+        dequeue(&F);
+}

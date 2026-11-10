@@ -15,4 +15,6 @@
  */
 int canGrow(float);
 
+void growTree(t_arbre *a, int nbSaisons);
+
 #endif //FICHIERS_FOURNIS_CROISSANCE_H
