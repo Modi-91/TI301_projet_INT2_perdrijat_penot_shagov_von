@@ -15,6 +15,8 @@
  */
 int canGrow(float);
 
+void growBud(t_arbre *a, t_rameau *b, int n, int saison);
+
 void growTree(t_arbre *a, int nbSaisons);
 
 #endif //FICHIERS_FOURNIS_CROISSANCE_H
