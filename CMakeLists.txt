@@ -39,6 +39,12 @@ add_executable(etape_2
         utils/src/dessin.c utils/include/dessin.h
         utils/src/alea.c utils/include/alea.h)
 
+# partie 2, étape 2 : nombre de rameaux selon la lumière
+add_executable(p2_etape_2
+        src/main_p2_etape2.c
+        src/croissance_lumiere.c include/croissance_lumiere.h
+        utils/src/alea.c utils/include/alea.h)
+
 # étape 4 : sauvez les arbres ! (sauvegarde d'un arbre dans un fichier, par un parcours en largeur)
 add_executable(etape_4
         src/main_etape4.c
@@ -50,7 +56,7 @@ add_executable(etape_4
         utils/src/alea.c utils/include/alea.h)
 
 # réglages communs à toutes les cibles
-foreach (cible foret etape_1 etape_2 etape_4)
+foreach (cible foret etape_1 etape_2 etape_4 p2_etape_2)
     # les .h du projet et ceux des utilitaires fournis
     target_include_directories(${cible} PRIVATE include utils/include)
 

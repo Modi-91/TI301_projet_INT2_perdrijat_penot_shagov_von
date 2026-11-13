@@ -19,4 +19,9 @@ void growBud(t_arbre *a, t_rameau *b, int n, int saison);
 
 void growTree(t_arbre *a, int nbSaisons);
 
+
+
+int howManyBranches(float proba1, float proba2);
+
+#
 #endif //FICHIERS_FOURNIS_CROISSANCE_H
