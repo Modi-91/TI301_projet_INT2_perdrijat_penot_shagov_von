@@ -34,7 +34,7 @@ float clampDirection(float dir)
 
 int canGrow(float probabilite)
 {
-    ndomReal() < probabilite / 100.0;
+    return randomReal() < probabilite / 100.0;
 }
 
 void growBud(t_arbre *a, t_rameau *b, int n, int saison)
