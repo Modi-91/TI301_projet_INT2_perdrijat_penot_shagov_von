@@ -16,6 +16,7 @@ add_executable(foret
         src/queue.c include/queue.h
         src/croissance.c include/croissance.h
         src/croissance_step.c include/croissance_step.h
+        src/croissance_lumiere.c include/croissance_lumiere.h
         src/sauver_arbre.c include/sauver_arbre.h
         utils/src/arbres_utils.c utils/include/arbres_utils.h
         utils/src/dessin.c utils/include/dessin.h

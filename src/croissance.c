@@ -95,7 +95,7 @@ void growTree(t_arbre *a, int nbSaisons)
     t_queue F=createEmptyQueue();
     enqueue(&F, a->pied);
 
-    for (int i=0; i<=nbSaisons; i++)
+    for (int saison = 1; saison <= nbSaisons; saison++)
     {
         t_queue G=createEmptyQueue();
         while (!isEmptyQueue(F))
@@ -104,7 +104,7 @@ void growTree(t_arbre *a, int nbSaisons)
             if (canGrow(95))
             {
                 int n = howManyBranches(70,25);
-                growBud(a,b,n,nbSaisons);
+                growBud(a,b,n,saison);
                 for (int i=0; i < b->nb_fils; i++)
                     enqueue(&G,b->p_fils[i]);
             }
