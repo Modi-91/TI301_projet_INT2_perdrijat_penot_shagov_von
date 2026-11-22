@@ -7,7 +7,7 @@
 
 #include "arbre.h"
 
-// écrit l'arbre a dans le fichier texte nom_fichier, par un parcours en largeur (format décrit dans le sujet, étape 4)
+// writes tree a to the text file nom_fichier, using a breadth-first traversal (format described in the subject, step 4)
 void saveTree(t_arbre a, char *nom_fichier);
 
 #endif //FORET_SAUVER_ARBRE_H

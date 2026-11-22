@@ -14,7 +14,7 @@ int main(void)
         {
             compte[howManyBranchesInLight(niveaux[niveau])]++;
         }
-        printf("Lumiere %.2f (%d essais) - 1 rameau %d, 2 rameaux %d, 3 rameaux %d\n",
+        printf("Light %.2f (%d trials) - 1 branch %d, 2 branches %d, 3 branches %d\n",
                niveaux[niveau], tirages, compte[1], compte[2], compte[3]);
     }
 

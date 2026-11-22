@@ -6,11 +6,11 @@
 
 #include "queue.h"
 
-// prototypes des fonctions locales
+// prototypes of local functions
 
 t_qcell *createQCell(t_rameau *);
 
-// code des fonctions locales
+// code of local functions
 
 t_qcell *createQCell(t_rameau *p_r)
 {
@@ -29,7 +29,7 @@ t_qcell *createQCell(t_rameau *p_r)
     return p_res;
 }
 
-// code des fonctions exportées
+// code of exported functions
 
 t_queue createEmptyQueue(void)
 {

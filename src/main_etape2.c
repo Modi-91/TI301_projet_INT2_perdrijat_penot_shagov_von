@@ -1,8 +1,8 @@
 //
 // Created by flasque on 15/10/2026.
 //
-/* main_etape2.c : étape 2, la pousse d'un arbre en pleine lumière
-   tester les fonctions de croissance, une par une, dans l'ordre du sujet */
+/* main_etape2.c : step 2, growing a tree in full light
+   tests the growth functions, one by one, in the order of the subject */
 
 #include <stdio.h>
 #include "arbre.h"
@@ -19,21 +19,21 @@ int main(void)
     t_arbre a, b, c;
     t_queue q;
 
-    // 1. howManyBranches : 1 000 000 de tirages (graine par défaut du générateur)
+    // 1. howManyBranches: 1,000,000 draws (default seed of the generator)
     for (int i = 0; i < 1000000; i++)
     {
         compte[howManyBranches(70, 25)]++;
     }
-    printf("howManyBranches(70, 25) : 1 -> %d fois, 2 -> %d fois, 3 -> %d fois\n", compte[1], compte[2], compte[3]);
-    printf("attendu, a 2000 pres   : 1 -> 700000 fois, 2 -> 250000 fois, 3 -> 50000 fois\n\n");
+    printf("howManyBranches(70, 25) : 1 -> %d times, 2 -> %d times, 3 -> %d times\n", compte[1], compte[2], compte[3]);
+    printf("expected, within 2000   : 1 -> 700000 times, 2 -> 250000 times, 3 -> 50000 times\n\n");
 
-    // 2. growBud : le pied d'un arbre donne 3 rameaux à la saison 1
+    // 2. growBud: the trunk of a tree produces 3 branches in season 1
     a = createTree(0, 1, 1);
     growBud(&a, a.pied, 3, 1);
     displayTree(a);
     printf("\n");
 
-    // 3. la file : on enfile les 3 fils du pied, puis on les défile
+    // 3. the queue: enqueue the 3 children of the trunk, then dequeue them
     q = createEmptyQueue();
     for (int i = 0; i < a.pied->nb_fils; i++)
     {
@@ -42,7 +42,7 @@ int main(void)
     displayQueue(q);
     if (!isEmptyQueue(q))
     {
-        printf("defile : rameau %d\n", dequeue(&q)->num);
+        printf("dequeued : branch %d\n", dequeue(&q)->num);
         displayQueue(q);
     }
     while (!isEmptyQueue(q))
@@ -52,32 +52,32 @@ int main(void)
     displayQueue(q);
     printf("\n");
 
-    // 4. growTree : avec la graine 5 et 3 saisons, on doit retrouver arbre_petit.txt
+    // 4. growTree: with seed 5 and 3 seasons, we must obtain arbre_petit.txt
     b = createTree(0, 1, 5);
     growTree(&b, 3);
-    printf("growTree, graine 5, 3 saisons :\n");
+    printf("growTree, seed 5, 3 seasons :\n");
     displayTree(b);
     printf("arbre_petit.txt :\n");
     displayTree(readTree("data/arbre_petit.txt"));
     printf("\n");
 
-    // 5. dessin et animation : avec la graine 3 et 8 saisons, à comparer avec data/animation_8_saisons.svg
+    // 5. drawing and animation: with seed 3 and 8 seasons, to compare with data/animation_8_saisons.svg
     c = createTree(0, 1, 3);
     growTree(&c, 8);
-    printf("growTree, graine 3, 8 saisons : %d rameaux (arbre_moyen.txt : 38 rameaux)\n", c.nb_rameaux);
+    printf("growTree, seed 3, 8 seasons : %d branches (arbre_moyen.txt : 38 branches)\n", c.nb_rameaux);
     drawSvg(c.pied, "output/etape2_moyen.svg");
     animateSvg(c.pied, "output/etape2_moyen_animation.svg", 0.6);
 
-    // question : pourquoi les 8 premières saisons de animation_8_saisons.svg et animation_15_saisons.svg sont identiques ?
-    // réponse : les deux arbres ont la même graine (3). createTree initialise le générateur avec cette graine,
-    // donc la suite des nombres tirés est exactement la même. Pendant les saisons 1 à 8, les deux simulations
-    // font les mêmes tirages, dans le même ordre (mêmes bourgeons, même file) : elles construisent le même arbre.
-    // La simulation à 15 saisons continue simplement après la saison 8 avec les tirages suivants de la suite.
+    // question: why are the first 8 seasons of animation_8_saisons.svg and animation_15_saisons.svg identical?
+    // answer: both trees have the same seed (3). createTree initialises the generator with this seed,
+    // so the sequence of random numbers is exactly the same. During seasons 1 to 8, both simulations
+    // make the same draws, in the same order (same buds, same queue): they build the same tree.
+    // The 15-season simulation simply continues after season 8 with the next draws of the sequence.
     c = createTree(0, 1, 3);
     growTree(&c, 15);
     animateSvg(c.pied, "output/etape2_15_saisons_animation.svg", 0.6);
 
-    // 6. étape 3 : growTree et 8 appels à growTreeStep doivent donner le même arbre
+    // 6. step 3: growTree and 8 calls to growTreeStep must give the same tree
     t_arbre d = createTree(0, 1, 3);
     growTree(&d, 8);
     t_arbre_step e = createTreeStep(0, 1, 3);
@@ -86,7 +86,7 @@ int main(void)
         growTreeStep(&e);
     }
     clearBuds(&e);
-    printf("\netape 3 : growTree -> %d rameaux, 8 x growTreeStep -> %d rameaux (saison %d)\n",
+    printf("\nstep 3 : growTree -> %d branches, 8 x growTreeStep -> %d branches (season %d)\n",
            d.nb_rameaux, e.arbre.nb_rameaux, e.saison);
     displayTree(e.arbre);
 

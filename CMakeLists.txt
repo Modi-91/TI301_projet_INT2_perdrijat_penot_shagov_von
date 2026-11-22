@@ -1,6 +1,6 @@
-# CMakeLists.txt du projet TI301 - la forêt et la lumière
+# CMakeLists.txt of the TI301 project - the forest and the light
 #
-# Pour CLion ou en ligne de commande :
+# For CLion or from the command line:
 #   cmake -S . -B build
 #   cmake --build build
 
@@ -22,7 +22,7 @@ add_executable(foret
         utils/src/dessin.c utils/include/dessin.h
         utils/src/alea.c utils/include/alea.h)
 
-# étape 1 : prise en main de l'environnement (lire, afficher, dessiner, animer un arbre)
+# step 1: getting started with the environment (read, display, draw, animate a tree)
 add_executable(etape_1
         src/main_etape1.c
         src/arbre.c include/arbre.h
@@ -30,7 +30,7 @@ add_executable(etape_1
         utils/src/dessin.c utils/include/dessin.h
         utils/src/alea.c utils/include/alea.h)
 
-# étape 2 : la pousse d'un arbre en pleine lumière (fonctions de croissance, file de rameaux)
+# step 2: growing a tree in full light (growth functions, queue of branches)
 add_executable(etape_2
         src/main_etape2.c
         src/arbre.c include/arbre.h
@@ -42,13 +42,13 @@ add_executable(etape_2
         utils/src/dessin.c utils/include/dessin.h
         utils/src/alea.c utils/include/alea.h)
 
-# partie 2, étape 2 : nombre de rameaux selon la lumière
+# part 2, step 2: number of branches depending on the light
 add_executable(p2_etape_2
         src/main_p2_etape2.c
         src/croissance_lumiere.c include/croissance_lumiere.h
         utils/src/alea.c utils/include/alea.h)
 
-# étape 4 : sauvez les arbres ! (sauvegarde d'un arbre dans un fichier, par un parcours en largeur)
+# step 4: save the trees! (saving a tree to a file, using a breadth-first traversal)
 add_executable(etape_4
         src/main_etape4.c
         src/arbre.c include/arbre.h
@@ -58,19 +58,19 @@ add_executable(etape_4
         utils/src/arbres_utils.c utils/include/arbres_utils.h
         utils/src/alea.c utils/include/alea.h)
 
-# réglages communs à toutes les cibles
+# settings common to all targets
 foreach (cible foret etape_1 etape_2 etape_4 p2_etape_2)
-    # les .h du projet et ceux des utilitaires fournis
+    # the project's .h files and those of the provided utilities
     target_include_directories(${cible} PRIVATE include utils/include)
 
     target_compile_options(${cible} PRIVATE -Wall -Wextra)
 
-    # bibliothèque mathématique (math.h), inutile sous MSVC
+    # math library (math.h), not needed with MSVC
     if (NOT MSVC)
         target_link_libraries(${cible} PRIVATE m)
     endif ()
 endforeach ()
 
-# parties suivantes du projet : chaque fichier, fourni plus tard, déclare ses cibles et leurs réglages
+# next parts of the project: each file, provided later, declares its targets and their settings
 include(cmake/partie2.cmake OPTIONAL)
 include(cmake/partie3.cmake OPTIONAL)

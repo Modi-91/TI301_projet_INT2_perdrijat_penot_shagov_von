@@ -9,27 +9,27 @@
 #include "arbre.h"
 
 /***
- * @brief tire au hasard si un bourgeon pousse ou non
- * @param float : probabilité de pousse, en % (ex : 95 en pleine lumière)
- * @return 1 si le bourgeon pousse, 0 sinon
+ * @brief draws at random whether a bud grows or not
+ * @param float : growth probability, in % (e.g. 95 in full light)
+ * @return 1 if the bud grows, 0 otherwise
  */
 int canGrow(float);
 
 /***
- * @brief tire au hasard le nombre de nouveaux rameaux d'un bourgeon qui pousse
- * @param p1 : probabilité (en %) d'obtenir 1 rameau
- * @param p2 : probabilité (en %) d'obtenir 2 rameaux
- * @return 1, 2 ou 3 (3 avec la probabilité restante)
+ * @brief draws at random the number of new branches of a bud that grows
+ * @param p1 : probability (in %) of getting 1 branch
+ * @param p2 : probability (in %) of getting 2 branches
+ * @return 1, 2 or 3 (3 with the remaining probability)
  */
 int howManyBranches(float p1, float p2);
 
 /***
- * @brief fait apparaître n rameaux (1 à 3) à l'extrémité du bourgeon b, à la saison saison
+ * @brief makes n branches (1 to 3) appear at the tip of bud b, in season saison
  */
 void growBud(t_arbre *a, t_rameau *b, int n, int saison);
 
 /***
- * @brief fait pousser l'arbre a pendant les saisons 1 à nbSaisons
+ * @brief grows tree a during seasons 1 to nbSaisons
  */
 void growTree(t_arbre *a, int nbSaisons);
 

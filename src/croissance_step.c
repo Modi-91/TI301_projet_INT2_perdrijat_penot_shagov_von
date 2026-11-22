@@ -9,7 +9,7 @@
 #include "croissance_lumiere.h"
 #include "queue.h"
 
-// code des fonctions exportées
+// code of exported functions
 
 void growTreeInLight(t_arbre *a, int nbSaisons, double lumiere)
 {
@@ -45,13 +45,13 @@ void growTreeInLight(t_arbre *a, int nbSaisons, double lumiere)
     }
 }
 
-// étape 3 : un arbre qui pousse une saison à la fois
+// step 3: a tree that grows one season at a time
 
 t_arbre_step createTreeStep(float x, float y, int seed)
 {
     t_arbre_step as;
 
-    as.arbre = createTree(x, y, seed);          // initialise aussi le générateur aléatoire
+    as.arbre = createTree(x, y, seed);          // also initialises the random number generator
     as.bourgeons = createEmptyQueue();
     enqueue(&as.bourgeons, as.arbre.pied);
     as.saison = 0;
@@ -62,7 +62,7 @@ t_arbre_step createTreeStep(float x, float y, int seed)
 void growTreeStep(t_arbre_step *p_as)
 {
     t_queue G = createEmptyQueue();
-    int saison = p_as->saison + 1;              // saison qui commence
+    int saison = p_as->saison + 1;              // season that begins
 
     while (!isEmptyQueue(p_as->bourgeons))
     {

@@ -1,4 +1,4 @@
-/* arbre.c : module fourni (structures et construction d'un arbre) */
+/* arbre.c : provided module (structures and construction of a tree) */
 #include <stdio.h>
 #include <stdlib.h>
 #include <math.h>
@@ -39,7 +39,7 @@ t_arbre createTree(float x, float y, int seed)
 
 t_rameau *growBranch(t_arbre *a, t_rameau *parent, int saison, float dir, float longueur)
 {
-    // extrémité du nouveau rameau : on part de l'extrémité du parent
+    // tip of the new branch: computed from the tip of the parent
     float x = parent->x + longueur * (float) sin(dir * PI / 180);
     float y = parent->y + longueur * (float) cos(dir * PI / 180);
     t_rameau *r = createBranch(x, y, dir, longueur, saison, parent->gen + 1, a->nb_rameaux);

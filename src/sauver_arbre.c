@@ -7,24 +7,24 @@
 #include <stdlib.h>
 #include "queue.h"
 
-// étape 4 : sauvegarde de l'arbre a dans le fichier texte nom_fichier
-// la sauvegarde doit être effectuée par un PARCOURS EN LARGEUR de l'arbre (file de rameaux, voir queue.h) :
-// c'est l'ordre que readTree attend pour relire le fichier
+// step 4: saves tree a to the text file nom_fichier
+// the save must be performed by a BREADTH-FIRST TRAVERSAL of the tree (queue of branches, see queue.h):
+// this is the order readTree expects to read the file back
 void saveTree(t_arbre a, char *nom_fichier)
 {
-    // ouverture du fichier en écriture, en mode texte (fourni, à ne pas modifier)
+    // open the file for writing, in text mode (provided, do not modify)
     FILE *f = fopen(nom_fichier, "wt");
     if (f == NULL)
     {
-        perror("Impossible de creer le fichier");
+        perror("Cannot create the file");
         return;
     }
 
-    // première ligne : extrémité du pied
+    // first line: tip of the trunk
     fprintf(f, "%.2f %.2f\n", a.pied->x, a.pied->y);
 
-    // parcours en largeur : un rameau ne connaît pas son père,
-    // on écrit donc la ligne de chaque fils quand on traite son père
+    // breadth-first traversal: a branch does not know its parent,
+    // so we write the line of each child when we process its parent
     t_queue file = createEmptyQueue();
     enqueue(&file, a.pied);
     while (!isEmptyQueue(file))
@@ -39,8 +39,8 @@ void saveTree(t_arbre a, char *nom_fichier)
             enqueue(&file, fils);
         }
     }
-    // la file est vide : rien d'autre à libérer
+    // the queue is empty: nothing else to free
 
-    // fermeture du fichier (fourni, à ne pas modifier)
+    // close the file (provided, do not modify)
     fclose(f);
 }

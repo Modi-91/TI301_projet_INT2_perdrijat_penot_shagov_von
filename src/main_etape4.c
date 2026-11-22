@@ -1,5 +1,5 @@
-/* main_etape4.c : étape 4, sauvez les arbres !
-   écrire un arbre dans un fichier avec saveTree, le comparer aux fichiers fournis, puis le relire avec readTree */
+/* main_etape4.c : step 4, save the trees!
+   writes a tree to a file with saveTree, compares it with the provided files, then reads it back with readTree */
 
 #include <stdio.h>
 #include "arbre.h"
@@ -7,7 +7,7 @@
 #include "croissance.h"
 #include "sauver_arbre.h"
 
-/* renvoie 1 si les deux fichiers texte ont le même contenu (fins de ligne Windows ou Unix ignorées), 0 sinon */
+/* returns 1 if both text files have the same content (Windows or Unix line endings ignored), 0 otherwise */
 static int sameText(const char *nom1, const char *nom2)
 {
     FILE *f1 = fopen(nom1, "rb");
@@ -31,32 +31,32 @@ int main(void)
 {
     t_arbre a, b;
 
-    // 1. graine 5, 3 saisons : le fichier écrit doit être identique à data/arbre_petit.txt
+    // 1. seed 5, 3 seasons: the written file must be identical to data/arbre_petit.txt
     a = createTree(0, 1, 5);
     growTree(&a, 3);
     saveTree(a, "output/etape4_petit.txt");
-    printf("graine 5, 3 saisons : identique a data/arbre_petit.txt ? %s\n",
-           sameText("output/etape4_petit.txt", "data/arbre_petit.txt") ? "oui" : "NON");
+    printf("seed 5, 3 seasons : identical to data/arbre_petit.txt ? %s\n",
+           sameText("output/etape4_petit.txt", "data/arbre_petit.txt") ? "yes" : "NO");
 
-    // 2. le fichier écrit doit pouvoir être relu par readTree, et redonner le même arbre
+    // 2. the written file must be readable by readTree, and give back the same tree
     b = readTree("output/etape4_petit.txt");
-    printf("arbre sauve :\n");
+    printf("saved tree :\n");
     displayTree(a);
-    printf("arbre relu :\n");
+    printf("tree read back :\n");
     displayTree(b);
     printf("\n");
 
-    // 3. graine 3, 8 saisons et graine 4, 30 saisons
+    // 3. seed 3, 8 seasons and seed 4, 30 seasons
     a = createTree(0, 1, 3);
     growTree(&a, 8);
     saveTree(a, "output/etape4_moyen.txt");
-    printf("graine 3, 8 saisons : identique a data/arbre_moyen.txt ? %s\n",
-           sameText("output/etape4_moyen.txt", "data/arbre_moyen.txt") ? "oui" : "NON");
+    printf("seed 3, 8 seasons : identical to data/arbre_moyen.txt ? %s\n",
+           sameText("output/etape4_moyen.txt", "data/arbre_moyen.txt") ? "yes" : "NO");
     a = createTree(0, 1, 4);
     growTree(&a, 30);
     saveTree(a, "output/etape4_grand.txt");
-    printf("graine 4, 30 saisons : identique a data/arbre_grand.txt ? %s\n",
-           sameText("output/etape4_grand.txt", "data/arbre_grand.txt") ? "oui" : "NON");
+    printf("seed 4, 30 seasons : identical to data/arbre_grand.txt ? %s\n",
+           sameText("output/etape4_grand.txt", "data/arbre_grand.txt") ? "yes" : "NO");
 
     return 0;
 }

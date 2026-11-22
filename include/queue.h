@@ -22,36 +22,36 @@ typedef struct s_queue
 } t_queue;
 
 /***
- * @brief crée une file vide
- * @return une file dont head et tail valent NULL
+ * @brief creates an empty queue
+ * @return a queue whose head and tail are NULL
  */
 t_queue createEmptyQueue(void);
 
 /***
- * @brief teste si une file est vide
- * @param t_queue : file à tester
- * @return 1 si la file est vide, 0 sinon
+ * @brief tests whether a queue is empty
+ * @param t_queue : queue to test
+ * @return 1 if the queue is empty, 0 otherwise
  */
 int isEmptyQueue(t_queue);
 
 /***
- * @brief ajoute un rameau en queue de file (côté tail)
- * @param t_queue * : adresse de la file à modifier
- * @param t_rameau * : adresse du rameau à enfiler
+ * @brief adds a branch at the end of the queue (tail side)
+ * @param t_queue * : address of the queue to modify
+ * @param t_rameau * : address of the branch to enqueue
  * @return : void
  */
 void enqueue(t_queue *, t_rameau *);
 
 /***
- * @brief retire le rameau en tête de file (côté head)
- * @param t_queue * : adresse de la file à modifier
- * @return l'adresse du rameau retiré, NULL si la file est vide
+ * @brief removes the branch at the front of the queue (head side)
+ * @param t_queue * : address of the queue to modify
+ * @return the address of the removed branch, NULL if the queue is empty
  */
 t_rameau *dequeue(t_queue *);
 
 /***
- * @brief affiche les numéros des rameaux de la file, de la sortie (head) vers l'entrée (tail)
- * @param t_queue : file à afficher
+ * @brief prints the numbers of the branches in the queue, from the exit (head) to the entrance (tail)
+ * @param t_queue : queue to display
  * @return : void
  */
 void displayQueue(t_queue);

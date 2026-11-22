@@ -1,4 +1,4 @@
-/* main.c : votre programme principal */
+/* main.c : main program */
 
 #include <stdio.h>
 #include "arbre.h"
@@ -16,7 +16,7 @@ int main(void)
     t_arbre arbre = createTree(0, 1, 3);
 
     growTreeInLight(&arbre, nbSaisons, lumiere);
-    printf("%d rameaux apres %d saisons avec une lumiere de %.2f\n",
+    printf("%d branches after %d seasons with a light level of %.2f\n",
            arbre.nb_rameaux, nbSaisons, lumiere);
 
     saveTree(arbre, "output/foret.txt");

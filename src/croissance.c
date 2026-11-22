@@ -8,11 +8,11 @@
 #include "croissance.h"
 #include "queue.h"
 
-// prototypes des fonctions locales
+// prototypes of local functions
 
 float clampDirection(float);
 
-// code des fonctions locales
+// code of local functions
 
 float clampDirection(float dir)
 {
@@ -30,7 +30,7 @@ float clampDirection(float dir)
     return res;
 }
 
-// code des fonctions exportées
+// code of exported functions
 
 int canGrow(float probabilite)
 {
@@ -39,11 +39,11 @@ int canGrow(float probabilite)
 
 void growBud(t_arbre *a, t_rameau *b, int n, int saison)
 {
-    // tableau des enfants : growBranch ne le remplit pas, c'est à nous de le faire
+    // array of children: growBranch does not fill it, we have to do it ourselves
     b->p_fils = malloc(n * sizeof(t_rameau *));
     if (b->p_fils == NULL)
     {
-        printf("Erreur d'allocation dans growBud\n");
+        printf("Allocation error in growBud\n");
         exit(EXIT_FAILURE);
     }
     b->nb_fils = n;
@@ -53,29 +53,29 @@ void growBud(t_arbre *a, t_rameau *b, int n, int saison)
         float dir;
         float longueur;
 
-        // chaque tirage dans sa propre instruction : l'ordre doit être celui du sujet
+        // each draw in its own statement: the order must be the one given in the subject
         if (i == 0)
         {
-            // première branche : prolonge le parent
+            // first branch: extends its parent
             dir = b->dir + (float) randomBetween(-10, 10);
         }
         else
         {
-            // branches suivantes : côté, puis angle
-            int cote = randomInt(2);                      // 0 : gauche, 1 : droite
+            // next branches: side, then angle
+            int cote = randomInt(2);                      // 0: left, 1: right
             float angle = (float) randomBetween(30, 60);
             dir = (cote == 0) ? b->dir - angle : b->dir + angle;
         }
-        longueur = (float) randomBetween(0.7, 1.3);       // toujours en dernier
+        longueur = (float) randomBetween(0.7, 1.3);       // always last
 
-        dir = clampDirection(dir);                        // juste avant growBranch
+        dir = clampDirection(dir);                        // just before growBranch
         b->p_fils[i] = growBranch(a, b, saison, dir, longueur);
     }
 }
 
 int howManyBranches(float proba1, float proba2)
 {
-    // un seul tirage : sinon la suite des nombres aléatoires est décalée
+    // a single draw: otherwise the sequence of random numbers is shifted
     float tirage = randomReal() * 100.0f;
 
     if (tirage < proba1)
@@ -94,12 +94,12 @@ int howManyBranches(float proba1, float proba2)
 
 void growTree(t_arbre *a, int nbSaisons)
 {
-    t_queue F=createEmptyQueue();
+    t_queue F=createEmptyQueue();     // buds of the current season
     enqueue(&F, a->pied);
 
     for (int saison = 1; saison <= nbSaisons; saison++)
     {
-        t_queue G=createEmptyQueue();
+        t_queue G=createEmptyQueue(); // buds of the next season
         while (!isEmptyQueue(F))
         {
             t_rameau *b = dequeue(&F);
@@ -111,10 +111,11 @@ void growTree(t_arbre *a, int nbSaisons)
                     enqueue(&G,b->p_fils[i]);
             }
             else
-                enqueue(&G,b);
+                enqueue(&G,b);        // it will try again next season
         }
         F=G;
     }
+    // after the last season: empty F
     while (!isEmptyQueue(F))
         dequeue(&F);
 }
