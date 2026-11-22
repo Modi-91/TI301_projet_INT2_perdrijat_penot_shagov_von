@@ -11,6 +11,7 @@
 #include "alea.h"
 #include "queue.h"
 #include "croissance.h"
+#include "croissance_step.h"
 
 int main(void)
 {
@@ -66,6 +67,28 @@ int main(void)
     printf("growTree, graine 3, 8 saisons : %d rameaux (arbre_moyen.txt : 38 rameaux)\n", c.nb_rameaux);
     drawSvg(c.pied, "output/etape2_moyen.svg");
     animateSvg(c.pied, "output/etape2_moyen_animation.svg", 0.6);
+
+    // question : pourquoi les 8 premières saisons de animation_8_saisons.svg et animation_15_saisons.svg sont identiques ?
+    // réponse : les deux arbres ont la même graine (3). createTree initialise le générateur avec cette graine,
+    // donc la suite des nombres tirés est exactement la même. Pendant les saisons 1 à 8, les deux simulations
+    // font les mêmes tirages, dans le même ordre (mêmes bourgeons, même file) : elles construisent le même arbre.
+    // La simulation à 15 saisons continue simplement après la saison 8 avec les tirages suivants de la suite.
+    c = createTree(0, 1, 3);
+    growTree(&c, 15);
+    animateSvg(c.pied, "output/etape2_15_saisons_animation.svg", 0.6);
+
+    // 6. étape 3 : growTree et 8 appels à growTreeStep doivent donner le même arbre
+    t_arbre d = createTree(0, 1, 3);
+    growTree(&d, 8);
+    t_arbre_step e = createTreeStep(0, 1, 3);
+    for (int s = 0; s < 8; s++)
+    {
+        growTreeStep(&e);
+    }
+    clearBuds(&e);
+    printf("\netape 3 : growTree -> %d rameaux, 8 x growTreeStep -> %d rameaux (saison %d)\n",
+           d.nb_rameaux, e.arbre.nb_rameaux, e.saison);
+    displayTree(e.arbre);
 
     return 0;
 }

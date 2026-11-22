@@ -72,8 +72,10 @@ void growBud(t_arbre *a, t_rameau *b, int n, int saison)
         b->p_fils[i] = growBranch(a, b, saison, dir, longueur);
     }
 }
+
 int howManyBranches(float proba1, float proba2)
 {
+    // un seul tirage : sinon la suite des nombres aléatoires est décalée
     float tirage = randomReal() * 100.0f;
 
     if (tirage < proba1)
